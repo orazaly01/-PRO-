@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренировки | Техника упражнений</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            color: #1a2a3a;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* шапка */
+        .header {
+            background: #1e3a5f;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        /* навигация */
+        .nav {
+            background: #2c3e50;
+            padding: 12px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: 500;
+            padding: 5px 0;
+            transition: 0.2s;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .nav a:hover {
+            color: #ffaa44;
+            border-bottom: 2px solid #ffaa44;
+        }
+
+        /* секции */
+        .section {
+            background: white;
+            margin: 25px 0;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .section h2 {
+            color: #1e3a5f;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid #ffaa44;
+            display: inline-block;
+        }
+
+        /* карточки упражнений - сетка 4 колонки */
+        .exercises {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .exercise-card {
+            background: #f8f9fc;
+            padding: 20px 15px;
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #e0e4e8;
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+            border-color: #ffaa44;
+        }
+
+        .exercise-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .exercise-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: #1e3a5f;
+        }
+
+        .exercise-card p {
+            color: #5a6e7c;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+
+        .exercise-tag {
+            display: inline-block;
+            background: #ffaa44;
+            color: #1e3a5f;
+            padding: 4px 12px;
+            border-radius: 25px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* преимущества */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fc;
+            border-radius: 14px;
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .feature h4 {
+            margin-bottom: 5px;
+            color: #1e3a5f;
+        }
+
+        .feature p {
+            font-size: 0.8rem;
+            color: #5a6e7c;
+        }
+
+        /* СТРАНИЦЫ УПРАЖНЕНИЙ */
+        .exercise-page {
+            display: none;
+            background: white;
+            margin: 25px 0;
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .exercise-page.active {
+            display: block;
+        }
+
+        .back-btn {
+            background: #e2e8f0;
+            color: #1e3a5f;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: #cbd5e1;
+            transform: scale(1.02);
+        }
+
+        .exercise-title {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .exercise-title .big-icon {
+            font-size: 70px;
+            background: #f1f5f9;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+        }
+
+        .exercise-title h2 {
+            font-size: 2rem;
+            color: #1e3a5f;
+            margin-bottom: 8px;
+        }
+
+        .exercise-title p {
+            color: #5a6e7c;
+        }
+
+        .guide-section {
+            margin: 30px 0;
+        }
+
+        .guide-section h3 {
+            color: #1e3a5f;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .guide-section ul, .guide-section ol {
+            padding-left: 25px;
+            color: #2d3e50;
+        }
+
+        .guide-section li {
+            margin: 12px 0;
+        }
+
+        .tip-box {
+            background: #fef9e6;
+            border-left: 4px solid #ffaa44;
+            padding: 20px;
+            border-radius: 16px;
+            margin: 25px 0;
+        }
+
+        .mistake-box {
+            background: #fee2e2;
+            border-left: 4px solid #ef4444;
+            padding: 20px;
+            border-radius: 16px;
+            margin: 25px 0;
+        }
+
+        /* МОДАЛЬНОЕ ОКНО ДЛЯ СОЗДАТЕЛЕЙ */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 32px;
+            max-width: 600px;
+            width: 90%;
+            padding: 40px;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 32px;
+            cursor: pointer;
+            color: #888;
+            transition: 0.2s;
+        }
+
+        .modal-close:hover {
+            color: #ffaa44;
+        }
+
+        .modal h2 {
+            color: #1e3a5f;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 3px solid #ffaa44;
+            display: inline-block;
+            width: auto;
+            padding-bottom: 8px;
+        }
+
+        .creators-modal {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+        }
+
+        .creator-modal-card {
+            text-align: center;
+            background: #f8f9fc;
+            padding: 30px 25px;
+            border-radius: 24px;
+            flex: 1;
+            min-width: 200px;
+            transition: 0.3s;
+            border: 1px solid #e0e4e8;
+        }
+
+        .creator-modal-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffaa44;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+
+        .creator-avatar {
+            font-size: 80px;
+            margin-bottom: 15px;
+        }
+
+        .creator-modal-card .name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1e3a5f;
+            margin-bottom: 8px;
+        }
+
+        .creator-modal-card .role {
+            color: #ffaa44;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .creator-modal-card .bio {
+            color: #5a6e7c;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .modal-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e4e8;
+            color: #5a6e7c;
+        }
+
+        .modal-footer p {
+            margin: 5px 0;
+        }
+
+        footer {
+            background: #1e3a5f;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav a {
+                margin: 0 8px;
+                font-size: 0.8rem;
+            }
+            .section {
+                padding: 20px;
+            }
+            .exercise-page {
+                padding: 20px;
+            }
+            .exercise-title .big-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 45px;
+            }
+            .exercises {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 15px;
+            }
+            .creator-modal-card .name {
+                font-size: 1.4rem;
+            }
+            .creator-avatar {
+                font-size: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="container">
+        <h1>💪 PRO Тренировки</h1>
+        <p>Правильная техника — залог результата и безопасности</p>
+    </div>
+</div>
+
+<div class="nav">
+    <a onclick="showMainPage()">Главная</a>
+    <a onclick="showExercise('barbell')">Штанга</a>
+    <a onclick="showExercise('squat')">Приседания</a>
+    <a onclick="showExercise('pushup')">Отжимания</a>
+    <a onclick="showExercise('pullup')">Подтягивания</a>
+    <a onclick="showExercise('lunge')">Выпады</a>
+    <a onclick="showExercise('plank')">Планка</a>
+    <a onclick="showExercise('hyper')">Гиперэкстензия</a>
+    <a onclick="showExercise('dumbbell')">Жим гантелей</a>
+    <a onclick="openCreatorsModal()" style="color: #ffaa44;">⭐ О создателях</a>
+</div>
+
+<div class="container">
+    <!-- ГЛАВНАЯ СТРАНИЦА -->
+    <div id="main-page">
+        <!-- главный блок -->
+        <div class="section">
+            <h2>🏆 Начни сегодня</h2>
+            <p style="margin: 15px 0; font-size: 1rem;">Выбери упражнение и узнай, как правильно его выполнять. Техника, советы и частые ошибки — всё здесь!</p>
+        </div>
+
+        <!-- упражнения -->
+        <div class="section" id="exercises">
+            <h2>🏋️ Основные упражнения</h2>
+            <div class="exercises">
+                <div class="exercise-card" onclick="showExercise('barbell')">
+                    <div class="exercise-icon">🏋️‍♂️</div>
+                    <h3>Штанга</h3>
+                    <p>Становая тяга, жим лёжа, приседания со штангой</p>
+                    <div class="exercise-tag">Базовое</div>
+                </div>
+                <div class="exercise-card" onclick="showExercise('squat')">
+                    <div class="exercise-icon">🦵</div>
+                    <h3>Приседания</h3>
+                    <p>Классические приседания — прокачка ног и ягодиц</p>
+                    <div class="exercise-tag">Ноги</div>
+                </div>
+                <div class="exercise-card" onclick="showExercise('pushup')">
+                    <div class="exercise-icon">💪</div>
+                    <h3>Отжимания</h3>
+                    <p>Грудные, трицепс, плечи — от новичка до профи</p>
+                    <div class="exercise-tag">Грудь</div>
+                </div>
+                <div class="exercise-card" onclick="showExercise('pullup')">
+                    <div class="exercise-icon">🤸‍♂️</div>
+                    <h3>Подтягивания</h3>
+                    <p>Развитие широчайших мышц спины и бицепса</p>
+                    <div class="exercise-tag">Спина</div>
+                </div>
+                <div class="exercise-card" onclick="showExercise('lunge')">
+                    <div class="exercise-icon">🏃‍♀️</div>
+                    <h3>Выпады</h3>
+                    <p>Проработка ягодиц, квадрицепсов и баланса</p>
+                    <div class="exercise-tag">Ноги</div>
+                </div>
+                <div class="exercise-card" onclick="showExercise('plank')">
+                    <div class="exercise-icon">🧘‍♂️</div>
+                    <h3>Планка</h3>
+                    <p>Укрепление кора, пресса и стабилизаторов</p>
+                    <div class="exercise-tag">Кор</div>
+                </div>
+                <div class="exercise-card" onclick="showExercise('hyper')">
+                    <div class="exercise-icon">🔙</div>
+                    <h3>Гиперэкстензия</h3>
+                    <p>Укрепление поясницы и ягодиц</p>
+                    <div class="exercise-tag">Спина</div>
+                </div>
+                <div class="exercise-card" onclick="showExercise('dumbbell')">
+                    <div class="exercise-icon">🏋️‍♀️</div>
+                    <h3>Жим гантелей</h3>
+                    <p>Развитие грудных мышц и плеч</p>
+                    <div class="exercise-tag">Грудь</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- преимущества -->
+        <div class="section">
+            <h2>✨ Почему важна техника</h2>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🛡️</div>
+                    <h4>Без травм</h4>
+                    <p>Правильная техника защищает суставы и позвоночник</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🎯</div>
+                    <h4>Эффективность</h4>
+                    <p>Работают нужные мышцы, а не связки</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📈</div>
+                    <h4>Прогресс</h4>
+                    <p>С хорошей техникой вес растёт быстрее</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💪</div>
+                    <h4>Уверенность</h4>
+                    <p>Знаешь, что делаешь правильно</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- СТРАНИЦА: ШТАНГА -->
+    <div id="barbell-page" class="exercise-page">
+        <button class="back-btn" onclick="showMainPage()">← На главную</button>
+        <div class="exercise-title">
+            <div class="big-icon">🏋️‍♂️</div>
+            <div>
+                <h2>Штанга: как заниматься правильно</h2>
+                <p>Базовые принципы работы со штангой: безопасность, техника, прогрессия</p>
+            </div>
+        </div>
+        <div class="guide-section">
+            <h3>🎯 Основные правила</h3>
+            <ul>
+                <li><strong>Разминка обязательна:</strong> 10-15 мин суставной разминки + подходы с пустым грифом.</li>
+                <li><strong>Держи спину прямой:</strong> округление позвоночника — главная причина травм.</li>
+                <li><strong>Лопатки сведены:</strong> в жиме лёжа и тяге фиксируй плечи.</li>
+                <li><strong>Дыхание:</strong> на усилии выдох, на опускании — вдох.</li>
+                <li><strong>Не гонись за весом:</strong> техника важнее килограммов.</li>
+            </ul>
+        </div>
+        <div class="guide-section">
+            <h3>🏋️ Ключевые упражнения со штангой</h3>
+            <ol>
+                <li><strong>Приседания со штангой:</strong> гриф на трапеции, спина прямая, колени не заходят за носки.</li>
+                <li><strong>Жим штанги лёжа:</strong> лопатки сведены, локти под 45°, гриф опускается на нижнюю часть груди.</li>
+                <li><strong>Становая тяга:</strong> спина прямая, гриф скользит по голеням, подъём за счёт ног.</li>
+                <li><strong>Тяга штанги в наклоне:</strong> корпус почти параллельно полу, работа спины, без рывков.</li>
+            </ol>
+        </div>
+        <div class="tip-box">💡 <strong>Совет:</strong> Начинай с пустого грифа, отработай технику до автоматизма.</div>
+        <div class="mistake-box">⚠️ <strong>Частые ошибки:</strong> круглая спина, отрыв таза, неправильный хват, рывки.</div>
+    </div>
+
+    <!-- ПРИСЕДАНИЯ -->
+    <div id="squat-page" class="exercise-page">
+        <button class="back-btn" onclick="showMainPage()">← На главную</button>
+        <div class="exercise-title">
+            <div class="big-icon">🦵</div>
+            <div><h2>Приседания: идеальная техника</h2><p>Король упражнений для ног и ягодиц</p></div>
+        </div>
+        <div class="guide-section">
+            <h3>📐 Правильная техника</h3>
+            <ul>
+                <li><strong>Стойка:</strong> ноги на ширине плеч, носки слегка наружу.</li>
+                <li><strong>Спина:</strong> естественный прогиб в пояснице, корпус напряжён.</li>
+                <li><strong>Движение:</strong> таз отводится назад, колени смотрят в направлении носков.</li>
+                <li><strong>Глубина:</strong> бедра параллельны полу или ниже.</li>
+            </ul>
+        </div>
+        <div class="tip-box">💡 Если пятки отрываются — подложи блины или работай над подвижностью голеностопа.</div>
+        <div class="mistake-box">⚠️ Ошибки: округление спины, колени внутрь, неполная амплитуда.</div>
+    </div>
+
+    <!-- ОТЖИМАНИЯ -->
+    <div id="pushup-page" class="exercise-page">
+        <button class="back-btn" onclick="showMainPage()">← На главную</button>
+        <div class="exercise-title">
+            <div class="big-icon">💪</div>
+            <div><h2>Отжимания: техника и вариации</h2><p>Грудные, трицепс, плечи без инвентаря</p></div>
+        </div>
+        <div class="guide-section">
+            <h3>✅ Классическая техника</h3>
+            <ul>
+                <li>Упор лёжа, руки чуть шире плеч, кисти под плечами.</li>
+                <li>Прямая линия от пяток до макушки — не прогибайся.</li>
+                <li>Локти под углом 45° к корпусу.</li>
+                <li>Опускайся до касания грудью пола, мощно выжми вверх.</li>
+            </ul>
+        </div>
+        <div class="guide-section">
+            <h3>📈 Вариации</h3>
+            <ul>
+                <li><strong>Новичкам:</strong> с колен или с возвышения.</li>
+                <li><strong>Продвинутым:</strong> узкая постановка (трицепс), алмазные, с хлопком.</li>
+            </ul>
+        </div>
+        <div class="tip-box">💡 Качество важнее количества — 5 идеальных отжиманий лучше 20 кривых.</div>
+        <div class="mistake-box">⚠️ Ошибки: прогиб в пояснице, неполная амплитуда, разворот локтей в стороны.</div>
+    </div>
+
+    <!-- ПОДТЯГИВАНИЯ -->
+    <div id="pullup-page" class="exercise-page">
+        <button class="back-btn" onclick="showMainPage()">← На главную</button>
+        <div class="exercise-title">
+            <div class="big-icon">🤸‍♂️</div>
+            <div><h2>Подтягивания: техника выполнения</h2><p>Развитие широчайших мышц спины и бицепса</p></div>
+        </div>
+        <div class="guide-section">
+            <h3>🎯 Правильная техника</h3>
+            <ul>
+                <li><strong>Хват:</strong> прямой, чуть шире плеч.</li>
+                <li><strong>Движение:</strong> подтягивайся за счёт мышц спины, сводя лопатки.</li>
+                <li><strong>Амплитуда:</strong> подбородок выше перекладины, вниз до полного выпрямления рук.</li>
+                <li><strong>Ноги:</strong> скрести или держи прямыми, без раскачивания.</li>
+            </ul>
+        </div>
+        <div class="tip-box">💡 Если не получается — используй гравитрон или резиновую петлю, начинай с негативных фаз.</div>
+        <div class="mistake-box">⚠️ Ошибки: раскачивание, рывки, неполная амплитуда, работа только бицепсом.</div>
+    </div>
+
+    <!-- ВЫПАДЫ -->
+    <div id="lunge-page" class="exercise-page">
+        <button class="back-btn" onclick="showMainPage()">← На главную</button>
+        <div class="exercise-title">
+            <div class="big-icon">🏃‍♀️</div>
+            <div><h2>Выпады: техника выполнения</h2><p>Проработка ягодиц и квадрицепсов</p></div>
+        </div>
+        <div class="guide-section">
+            <h3>📐 Правильная техника</h3>
+            <ul>
+                <li>Шаг вперёд, спина прямая, корпус напряжён.</li>
+                <li>Переднее колено не выходит за носок.</li>
+                <li>Заднее колено почти касается пола.</li>
+                <li>Вес тела распределён между ногами.</li>
+            </ul>
+        </div>
+        <div class="tip-box">💡 Для усложнения — бери гантели или делай выпады назад (больше нагрузки на ягодицы).</div>
+        <div class="mistake-box">⚠️ Ошибки: наклон корпуса вперёд, колено уходит за носок, потеря равновесия.</div>
+    </div>
+
+    <!-- ПЛАНКА -->
+    <div id="plank-page" class="exercise-page">
+        <button class="back-btn" onclick="showMainPage()">← На главную</button>
+        <div class="exercise-title">
+            <div class="big-icon">🧘‍♂️</div>
+            <div><h2>Планка: укрепление кора</h2><p>Статическое упражнение для пресса и стабилизаторов</p></div>
+        </div>
+        <div class="guide-section">
+            <h3>✅ Правильная техника</h3>
+            <ul>
+                <li>Упор на предплечья и носки, локти под плечами.</li>
+                <li>Тело — прямая линия от пяток до макушки.</li>
+                <li>Пресс и ягодицы напряжены, поясница не прогибается.</li>
+                <li>Дыши ровно, не задерживай дыхание.</li>
+            </ul>
+        </div>
+        <div class="tip-box">💡 Начинай с 20-30 секунд, постепенно увеличивай время. Качество важнее длительности.</div>
+        <div class="mistake-box">⚠️ Ошибки: провисание поясницы, поднятый таз, задержка дыхания.</div>
+    </div>
+
+    <!-- ГИПЕРЭКСТЕНЗИЯ -->
+    <div id="hyper-page" class="exercise-page">
+        <button class="back-btn" onclick="showMainPage()">← На главную</button>
+        <div class="exercise-title">
+            <div class="big-icon">🔙</div>
+            <div><h2>Гиперэкстензия: укрепление спины</h2><p>Развитие разгибателей спины и ягодиц</p></div>
+        </div>
+        <div class="guide-section">
+            <h3>🎯 Правильная техника</h3>
+            <ul>
+                <li>Расположись на тренажёре, валики чуть ниже таза.</li>
+                <li>Спина прямая, руки скрещены на груди или за головой.</li>
+                <li>На выдохе поднимай корпус до прямой линии с ногами.</li>
+                <li>Не переразгибай спину вверх — это опасно для поясницы.</li>
+            </ul>
+        </div>
+        <div class="tip-box">💡 Для нагрузки на ягодицы — округли спину в нижней точке и поднимайся за счёт ягодиц.</div>
+        <div class="mistake-box">⚠️ Ошибки: переразгибание, рывки, округление спины в верхней точке.</div>
+    </div>
+
+    <!-- ЖИМ ГАНТЕЛЕЙ -->
+    <div id="dumbbell-page" class="exercise-page">
+        <button class="back-btn" onclick="showMainPage()">← На главную</button>
+        <div class="exercise-title">
+            <div class="big-icon">🏋️‍♀️</div>
+            <div><h2>Жим гантелей лёжа</h2><p>Развитие грудных мышц и плечевого пояса</p></div>
+        </div>
+        <div class="guide-section">
+            <h3>✅ Правильная техника</h3>
+            <ul>
+                <li>Лёжа на скамье, ноги устойчиво на полу, лопатки сведены.</li>
+                <li>Гантели на уровне груди, локти под углом 45°.</li>
+                <li>На выдохе выжимай гантели вверх, сводя их в верхней точке.</li>
+                <li>На вдохе медленно опускай, чувствуя растяжение грудных.</li>
+            </ul>
+        </div>
+        <div class="tip-box">💡 Преимущество гантелей перед штангой — большая амплитуда и симметричное развитие.</div>
+        <div class="mistake-box">⚠️ Ошибки: отрыв таза от скамьи, слишком широкие локти, удар гантелей друг о друга.</div>
+    </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ДЛЯ СОЗДАТЕЛЕЙ -->
+<div id="creatorsModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeCreatorsModal()">&times;</span>
+        <div style="text-align: center;">
+            <h2>👥 Создатели проекта</h2>
+        </div>
+        <div class="creators-modal">
+            <div class="creator-modal-card">
+                <div class="creator-avatar">👨‍💻</div>
+                <div class="name">Карабай Оразалы</div>
+                <div class="role">Разработчик & Frontend</div>
+                <div class="bio">Отвечает за создание сайта, навигацию, интерактивность и адаптивный дизайн. Вдохновляется идеей сделать фитнес-образование доступным для всех.</div>
+            </div>
+            <div class="creator-modal-card">
+                <div class="creator-avatar">📚</div>
+                <div class="name">Карабай Әділғазы</div>
+                <div class="role">Методист & Контент-мейкер</div>
+                <div class="bio">Разработал структуру упражнений, собрал информацию о технике, типичных ошибках и советах. Следит за актуальностью и качеством контента.</div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <p>🌟 Цель проекта — помочь каждому тренироваться правильно и безопасно 🌟</p>
+            <p style="font-size: 0.8rem; margin-top: 10px;">© 2026 PRO Тренировки</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 PRO Тренировки | Сделано с заботой о здоровье</p>
+    <p style="margin-top: 5px;">Карабай Оразалы & Карабай Әділғазы — чтобы каждый тренировался правильно</p>
+</footer>
+
+<script>
+    const mainPage = document.getElementById('main-page');
+    const pages = {
+        barbell: document.getElementById('barbell-page'),
+        squat: document.getElementById('squat-page'),
+        pushup: document.getElementById('pushup-page'),
+        pullup: document.getElementById('pullup-page'),
+        lunge: document.getElementById('lunge-page'),
+        plank: document.getElementById('plank-page'),
+        hyper: document.getElementById('hyper-page'),
+        dumbbell: document.getElementById('dumbbell-page')
+    };
+
+    function showMainPage() {
+        mainPage.style.display = 'block';
+        Object.values(pages).forEach(page => {
+            if (page) page.classList.remove('active');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showExercise(exercise) {
+        mainPage.style.display = 'none';
+        Object.values(pages).forEach(page => {
+            if (page) page.classList.remove('active');
+        });
+        if (pages[exercise]) {
+            pages[exercise].classList.add('active');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Модальное окно для создателей
+    const creatorsModal = document.getElementById('creatorsModal');
+
+    function openCreatorsModal() {
+        creatorsModal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeCreatorsModal() {
+        creatorsModal.classList.remove('show');
+        document.body.style.overflow = '';
+    }
+
+    // Закрытие при клике вне окна
+    creatorsModal.addEventListener('click', (e) => {
+        if (e.target === creatorsModal) {
+            closeCreatorsModal();
+        }
+    });
+
+    // Закрытие по Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && creatorsModal.classList.contains('show')) {
+            closeCreatorsModal();
+        }
+    });
+
+    showMainPage();
+</script>
+</body>
+</html>
